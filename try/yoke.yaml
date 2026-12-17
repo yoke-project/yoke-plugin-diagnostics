@@ -1,0 +1,20 @@
+model: 1
+id: com.yoke.diag-try
+version: 0.1.0
+arch: x86_64
+core: ">=0.18.0"
+channels:
+  panel:
+    transport: local
+    clients: single
+  web:
+    transport: http+ws
+    clients: single
+    address: {class: loopback, port: 18087}
+units:
+  diagnostics:
+    kind: plugin
+    plugin: com.yoke.diagnostics
+    exec: components/plugins/diagnostics
+    digest: sha256:0153f21feb90b357bf4f97acee8cde457f7f3421cb1fdee32767e6d7ba5036b2
+    args: ["--state", "${bind.reports}"]

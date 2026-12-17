@@ -1,0 +1,8 @@
+plugins:
+  - id: com.yoke.diagnostics
+    unit: diagnostics
+    source: ..
+    tag: null
+    arch: x86_64
+    digest: sha256:0153f21feb90b357bf4f97acee8cde457f7f3421cb1fdee32767e6d7ba5036b2
+    taken: 2026-12-17T23:36:47Z

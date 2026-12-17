@@ -1,0 +1,62 @@
+manifest: 1
+id: com.yoke.diagnostics
+protocol: 1
+needs:
+  - storage:reports
+streams:
+  - id: diagnostics.status
+commands:
+  - id: diagnostics.create
+  - id: diagnostics.cancel
+  - id: diagnostics.delete
+  - id: diagnostics.crash.delete
+queries:
+  - id: diagnostics.status
+  - id: diagnostics.parts
+  - id: diagnostics.reports
+  - id: diagnostics.read
+  - id: diagnostics.crashes
+  - id: diagnostics.crash
+  - id: diagnostics.core.read
+occurrences:
+  - id: diagnostics.crashed
+capabilities:
+  - name: query.diagnostics.status.answer
+    governs:
+      query: diagnostics.status
+  - name: query.diagnostics.parts.answer
+    governs:
+      query: diagnostics.parts
+  - name: query.diagnostics.reports.answer
+    governs:
+      query: diagnostics.reports
+  - name: query.diagnostics.read.answer
+    governs:
+      query: diagnostics.read
+  - name: query.diagnostics.crashes.answer
+    governs:
+      query: diagnostics.crashes
+  - name: query.diagnostics.crash.answer
+    governs:
+      query: diagnostics.crash
+  - name: query.diagnostics.core.read.answer
+    governs:
+      query: diagnostics.core.read
+  - name: command.diagnostics.create.accept
+    governs:
+      command: diagnostics.create
+  - name: command.diagnostics.cancel.accept
+    governs:
+      command: diagnostics.cancel
+  - name: command.diagnostics.delete.accept
+    governs:
+      command: diagnostics.delete
+  - name: command.diagnostics.crash.delete.accept
+    governs:
+      command: diagnostics.crash.delete
+  - name: stream.diagnostics.status.publish
+    governs:
+      stream: diagnostics.status
+  - name: event.diagnostics.crashed.report
+    governs:
+      occurrence: diagnostics.crashed

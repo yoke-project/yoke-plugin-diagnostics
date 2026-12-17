@@ -1,0 +1,29 @@
+[package]
+name = "diagnostics"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "diagnostics"
+path = "src/lib.rs"
+
+[[bin]]
+name = "diagnostics"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "process", "io-util", "net", "fs"] }
+libc = "0.2"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+tar = { version = "0.4", default-features = false }
+flate2 = "1"
+yoke-sdk = "=0.11.0"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util", "macros", "rt-multi-thread"] }
+tempfile = "3"
+
+# A Plugin is a program of its own, never a member of a workspace around it.
+[workspace]

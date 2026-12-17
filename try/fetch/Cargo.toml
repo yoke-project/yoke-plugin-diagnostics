@@ -1,0 +1,14 @@
+# The application's fetcher: an interface client that has a report made, or names a crash, and reads it page by
+# page into a file, saying how long it took. It is the application's, not the Plugin's.
+[package]
+name = "fetch"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+serde_json = "1"
+yoke-sdk = "=0.8.0"
+
+[workspace]

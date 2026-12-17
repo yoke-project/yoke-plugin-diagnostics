@@ -1,0 +1,74 @@
+import { Button, Palette, ScrollView } from "std-widgets.slint";
+
+export struct Line {
+    id: string,
+    text: string,
+    // The program's name, which deleting a crash's core is confirmed with; empty for a report.
+    name: string,
+    kept: bool,
+}
+
+export component MainWindow inherits Window {
+    title: "Diagnostics";
+    preferred-width: 760px;
+    preferred-height: 620px;
+
+    in property <string> attached_to;
+    in-out property <string> message: "Starting...";
+    in property <string> state;
+    in property <bool> making;
+    in property <float> progress;
+    in property <[Line]> reports;
+    in property <[Line]> crashes;
+    in property <string> crashes_said;
+
+    callback make();
+    callback cancel();
+    callback save(string);
+    callback delete(string);
+    callback save_core(string);
+    callback delete_core(string, string);
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 10px;
+
+        Text { text: root.message; font-size: 14px; font-weight: 700; wrap: word-wrap; }
+        Text { text: root.attached_to; font-size: 11px; color: Palette.foreground.with-alpha(0.6); wrap: word-wrap; }
+
+        HorizontalLayout {
+            spacing: 6px;
+            Text { text: root.state; vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; }
+            if !root.making: Button { text: "Make a report"; primary: true; horizontal-stretch: 0; clicked => { root.make(); } }
+            if root.making: Button { text: "Cancel"; horizontal-stretch: 0; clicked => { root.cancel(); } }
+        }
+        if root.making: Rectangle {
+            height: 6px;
+            background: Palette.alternate-background;
+            Rectangle { x: 0; width: parent.width * root.progress; background: Palette.accent-background; }
+        }
+
+        Text { text: "Reports kept"; font-weight: 700; }
+        for r in root.reports: HorizontalLayout {
+            spacing: 6px;
+            Text { text: r.text; vertical-alignment: center; horizontal-stretch: 1; }
+            Button { text: "Save"; horizontal-stretch: 0; clicked => { root.save(r.id); } }
+            Button { text: "Delete"; horizontal-stretch: 0; clicked => { root.delete(r.id); } }
+        }
+
+        Text { text: "Crashes"; font-weight: 700; }
+        if root.crashes_said != "": Text { text: root.crashes_said; wrap: word-wrap; }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                spacing: 4px;
+                for c in root.crashes: HorizontalLayout {
+                    spacing: 6px;
+                    Text { text: c.text; vertical-alignment: center; horizontal-stretch: 1; font-size: 12px; }
+                    Button { text: "Save core"; enabled: c.kept; horizontal-stretch: 0; clicked => { root.save_core(c.id); } }
+                    Button { text: "Delete core"; enabled: c.kept; horizontal-stretch: 0; clicked => { root.delete_core(c.id, c.name); } }
+                }
+            }
+        }
+    }
+}

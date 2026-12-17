@@ -1,0 +1,33 @@
+# The Manifest kept in plugin/ is what the program prints: built natively and asked, at every change.
+name: manifest
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  manifest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: the Manifest kept is the Manifest printed
+        working-directory: plugin
+        run: |
+          cargo build --release
+          target/release/diagnostics --manifest | diff -u com.yoke.diagnostics.yaml -
+      - name: the tests
+        working-directory: plugin
+        run: cargo test
+      - name: the panel and the fetcher build against the published library
+        run: |
+          sudo apt-get update -q && sudo apt-get install -q -y libfontconfig1-dev libxkbcommon-dev
+          (cd try/ui && cargo build --locked)
+          (cd try/fetch && cargo build --locked)
+          (cd try/follow && cargo build --locked)
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: a report of a real host, as root and as an account with nothing, on Debian and on Alpine
+        run: bash ci/host.sh

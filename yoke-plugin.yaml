@@ -1,0 +1,9 @@
+plugin: 1
+id: com.yoke.diagnostics
+language: rust
+program: diagnostics
+manifest: plugin/com.yoke.diagnostics.yaml
+build:
+  in: plugin/
+  run: cargo build --release --target "$YOKE_RUST_TARGET" && cp "target/$YOKE_RUST_TARGET/release/diagnostics" "$YOKE_OUT/diagnostics"
+architectures: [x86_64, aarch64]
