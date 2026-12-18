@@ -108,7 +108,7 @@ fn a_host(pattern: &str) -> Box_ {
         &bin,
         "journalctl",
         &format!(
-            "case \"$*\" in\n  *MESSAGE_ID={MESSAGE_ID}*COREDUMP_PID=100*) echo '{one}' ;;\n  *MESSAGE_ID={MESSAGE_ID}*COREDUMP_PID=200*) echo '{two}' ;;\n  *MESSAGE_ID={MESSAGE_ID}*) echo '{two}'; echo '{one}' ;;\n  *-u*|*_SYSTEMD*) echo core log ;;\n  *) i=0; while [ $i -lt 3000 ]; do echo \"line $i password=p$i\"; i=$((i+1)); done ;;\nesac"
+            "case \"$*\" in\n  *MESSAGE_ID={MESSAGE_ID}*COREDUMP_PID=100*) printf '%s\\n' '{one}' ;;\n  *MESSAGE_ID={MESSAGE_ID}*COREDUMP_PID=200*) printf '%s\\n' '{two}' ;;\n  *MESSAGE_ID={MESSAGE_ID}*) printf '%s\\n' '{two}'; printf '%s\\n' '{one}' ;;\n  *-u*|*_SYSTEMD*) echo core log ;;\n  *) i=0; while [ $i -lt 3000 ]; do echo \"line $i password=p$i\"; i=$((i+1)); done ;;\nesac"
         ),
     );
     Box_ { _dir: dir, root, bin, state }
